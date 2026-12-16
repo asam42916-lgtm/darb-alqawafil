@@ -92,8 +92,10 @@ h1{font-weight:600;font-size:38px;line-height:1.25;color:var(--green)}h1 span{fo
   #sheetIn{padding:24px 26px;max-height:100dvh}#toast{left:calc((100vw - var(--col))/2);top:16px;max-width:calc(96vw - var(--col))}
 }
 @media(orientation:landscape) and (max-height:480px){
-  #foe{padding:6px 10px 2px}#dock{padding:3px 10px 8px}#status{font-size:17px}#hint{font-size:13px;min-height:0}#mic .orb{width:36px;height:36px}#mic{min-height:44px;font-size:14px}.ctl{gap:5px}.bt{padding:3px 8px;font-size:14px}h1{font-size:30px}#sheetIn{padding:12px 20px}.row{margin-top:11px}
+  #foe{padding:6px 10px 2px}#dock{padding:3px 10px 8px}#status{font-size:17px}#hint{font-size:13px;min-height:0}#mic .orb{width:36px;height:36px}#mic{min-height:44px;font-size:14px}.ctl{gap:5px}.bt{padding:3px 8px;font-size:14px}h1{font-size:30px}#sheetIn{padding:12px 20px}.row{margin-top:11px}.note{flex-wrap:nowrap;padding:4px 8px;margin-bottom:5px}.note span{width:auto;min-width:0;font-size:14px;line-height:1.25}.note button{padding:4px 11px;flex:none}
 }
+/* جوال بالعرض وشاشته قصيرة: المايك مع الأزرار في سطر واحد */
+@media(orientation:landscape) and (max-height:400px){#mic{width:44px;flex:none;justify-content:center}#micLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ctl{flex-wrap:nowrap}.ctl .bt{padding:3px 4px;font-size:13px;min-width:0}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 
 :root{--bg:#223430}
@@ -128,7 +130,7 @@ h1{font-weight:600;font-size:38px;line-height:1.25;color:var(--green)}h1 span{fo
 .teams>div{display:contents}.seat{margin-top:0}.seat .tok{flex:none;width:28px;height:28px}
 #net{position:fixed;inset:0;pointer-events:none}
 @media(orientation:landscape){#foe{display:block;padding:10px 10px 4px}#pls{grid-template-columns:1fr 1fr;gap:6px}.pl .tok{width:30px;height:30px}.pl b{font-size:14.5px}.pl i{font-size:19px}#crowd{inset-inline-end:auto;left:14px;bottom:66px}#acts{flex-wrap:wrap}#acts button{flex:1 1 42%}#acts .go{flex:1 1 100%}#hint{min-height:0;-webkit-line-clamp:4}#flip{bottom:14px;inset-inline-end:auto;left:14px}#reset{left:auto;right:calc(var(--col) + 14px);bottom:14px}.ctl .bt{flex:1 1 28%}#pop{left:calc((100vw - var(--col))/2);top:70px}}
-@media(orientation:landscape) and (max-height:480px){.pl{min-height:44px;padding:2px 5px}.pl .tok{width:22px;height:22px}.pl b{font-size:13px}.pl i{font-size:15px}#acts{min-height:44px;margin-bottom:4px;gap:5px}#acts button,#acts .amt input{min-height:44px;font-size:14.5px;padding:3px 5px}#acts button,#acts .go{flex:1 1 0}#hint{-webkit-line-clamp:2}.r1{min-height:22px}#pop{padding:9px 12px 11px;border-width:7px}#pop b{font-size:18px}}
+@media(orientation:landscape) and (max-height:480px){.pl{min-height:44px;padding:2px 5px}.pl .tok{width:22px;height:22px}.pl b{font-size:13px}.pl i{font-size:15px}#acts{min-height:44px;margin-bottom:4px;gap:5px}#acts button,#acts .amt input{min-height:44px;font-size:14.5px;padding:3px 5px}#acts button,#acts .go{flex:1 1 0}#hint{-webkit-line-clamp:2}.r1{min-height:22px}#pop{padding:9px 12px 11px;border-width:7px}#pop b{font-size:18px}.note:not([hidden])~#acts .feed{display:none}}
 @media(max-width:375px) and (orientation:portrait){.pl .tok{width:23px;height:23px}#micLabel{font-size:14px;max-width:72px}.bt{padding:4px 9px;font-size:14.5px}}
 </style>
 </head>
@@ -154,6 +156,6 @@ h1{font-weight:600;font-size:38px;line-height:1.25;color:var(--green)}h1 span{fo
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض اللوحة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=06aaa36f"></script>
+<script src="app.js?v=1dbc7ad6"></script>
 </body>
 </html>
