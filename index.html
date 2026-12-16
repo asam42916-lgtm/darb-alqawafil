@@ -100,8 +100,8 @@ h1{font-weight:600;font-size:38px;line-height:1.25;color:var(--green)}h1 span{fo
 #foe{padding:calc(env(safe-area-inset-top) + 4px) 5px 4px;flex-wrap:nowrap;gap:4px;align-items:stretch}
 #pls{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1;min-width:0}
 .pl{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;gap:1px 5px;padding:3px 4px 4px;border-radius:var(--r);border:1.5px solid transparent;text-align:start;min-height:52px;min-width:0;line-height:1.2}
-.pl .tok{width:25px;height:25px;border-radius:50%;box-shadow:0 0 0 calc(var(--lvl,0)*9px) rgb(255 215 114/.75)}
-.pl b{grid-column:1/3;font-weight:600;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.pl i{font-style:normal;font-weight:600;font-size:16.5px;color:var(--cream)}.pl.me b{color:#bfe3d0}
+.pl .tok{width:25px;height:25px;border-radius:50%;box-shadow:0 0 0 calc(var(--lvl,0)*5px) rgb(255 215 114/.75)}
+.pl b{grid-column:1/3;font-weight:600;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.pl i{font-style:normal;font-weight:600;font-size:16.5px;color:var(--cream)}.pl.me b{color:#bfe3d0}.pl b,.pl i{position:relative;z-index:1}
 .pl.turn{border-color:var(--turn);background:#0c2420}.pl.turn i{color:var(--turn)}.pl.out{opacity:.45}.pl.out i{font-size:13px}.pl.away b{color:#f0b49c}
 .pl u{position:absolute;text-decoration:none;top:-2px;inset-inline-start:22px;min-width:15px;height:15px;border-radius:8px;font:600 13px/15px Plex;text-align:center}.pl .mc{display:none}.pl.mic .tok{outline:2px solid var(--gold);outline-offset:1px}
 .pl .jl{position:absolute;inset-inline-end:4px;bottom:5px;width:17px;height:17px;background:repeating-linear-gradient(90deg,#ffd772 0 2px,transparent 2px 5px);border:2px solid #ffd772;border-radius:3px}
@@ -154,6 +154,6 @@ h1{font-weight:600;font-size:38px;line-height:1.25;color:var(--green)}h1 span{fo
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض اللوحة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=8b1a49d2"></script>
+<script src="app.js?v=06aaa36f"></script>
 </body>
 </html>
