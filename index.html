@@ -62,10 +62,11 @@ button:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
 #mic.on svg{stroke:var(--green)}#mic.on .slash{display:none}
 #menu,#flip{border:1.5px solid #4d7468;border-radius:3px;padding:11px 13px;min-height:48px;font-weight:600;white-space:nowrap}
 #menu:hover,#flip:hover,#crowd:hover{background:var(--green2)}
-/* زر الإرجاع: يطلع فوق اللوح السفلي أول ما تتحرك الطاولة عن وضعها */
-#reset{position:fixed;bottom:calc(var(--dock,0px) + 16px);left:50%;transform:translate(-50%,14px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink);font-weight:600;font-size:17px;min-height:50px;padding:0 20px;border-radius:3px;box-shadow:0 3px 0 #8d661b;transition:opacity .18s,transform .18s,visibility 0s .18s}
-#reset.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s,transform .18s}.home #reset{display:none}
-#reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* زر الإرجاع: في الشريط جنب باقي الأزرار، ويطلع بس لما تتحرك الطاولة عن وضعها */
+#reset{display:none;flex:none!important;width:48px;min-height:48px;padding:0;place-items:center;border-radius:3px;background:var(--gold);color:var(--ink);border:1.5px solid var(--gold)}
+#reset.show{display:grid;animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.7);opacity:0}}@media (prefers-reduced-motion:reduce){#reset.show{animation:none}}
+#reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctl:has(#reset.show) #micLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #status{flex:1;min-width:0}
 .ln{display:flex;align-items:center;gap:10px;width:100%}#hint{flex:1;min-width:0}
 .note{display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);padding:8px 12px;margin-bottom:10px;border-radius:3px;font-weight:600}
@@ -107,7 +108,10 @@ h1{font:600 42px/1.25 Plex,sans-serif;color:var(--green)}h2{font:600 24px/1.4 Pl
 .lots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lot{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 11px 5px 12px;border-radius:3px;color:#fff;font-weight:600;font-size:15px;border:2.5px solid transparent;position:relative}.lot small{font-size:13px;font-weight:400}.lot.lt{color:var(--ink)}.lot[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}.lot[aria-pressed=false]{opacity:.8}.lot.mo{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.28) 0 6px,transparent 6px 12px)}.lot:disabled{opacity:.35}
 .side{margin-top:14px;padding-top:12px;border-top:1.5px solid #cdb37a}.side h3{font:600 18px/1.4 Plex,sans-serif;color:var(--green)}.cash{display:flex;align-items:center;gap:8px;margin-top:8px}.cash input{width:104px;min-height:46px;text-align:center;font:600 18px Plex,sans-serif;color:var(--ink);background:#fbf4e0;border:1.5px solid #b59a63;border-radius:3px;direction:ltr;user-select:text;-webkit-user-select:text}.cash button{min-width:50px;min-height:46px;border:1.5px solid #b59a63;border-radius:3px;font-weight:600;font-size:17px}.cash span{font-size:15px}
 .gst{display:flex;align-items:center;gap:10px;min-height:50px;border-top:1px solid #d2ba82}.gst b{flex:1}.gst button{min-height:44px;padding:6px 14px;border:1.5px solid #b59a63;border-radius:3px;font-weight:600}
-.rank{list-style:none;padding:0;margin-top:10px}.rank li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #d2ba82;font-size:17px}.rank b{flex:1}.rank i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.place{list-style:none;padding:0;margin-top:10px}.place li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #d2ba82;font-size:17px}.place b{flex:1}.place i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+/* التصنيف: نفس بطاقة الشطرنج */
+.rank{margin-top:14px;padding:12px 14px;border:1.5px solid #b59a63;border-radius:3px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}.rank b{font-size:20px}.rank span{font-size:15px;justify-self:end}.rank i{grid-column:1/-1;height:8px;border-radius:4px;background:#d8c595;overflow:hidden;margin-top:6px}.rank i::before{content:"";display:block;height:100%;width:var(--p);background:var(--green)}.rank small{grid-column:1/-1;font-size:14px;color:#4c5a4d}
+.rk{font-weight:600}.pl .rt{font-style:normal;font-weight:400;font-size:12.5px;opacity:.75;flex:none}
 .log{list-style:none;padding:0;margin-top:8px;font-size:15.5px;max-height:46dvh;overflow:auto}.log li{padding:6px 0;border-top:1px solid #d9c48f}
 #pop{position:fixed;left:50%;top:calc((100vh - var(--dock,0px) + var(--foe,0px))/2);transform:translate(-50%,-50%) scale(.9);opacity:0;visibility:hidden;width:min(320px,82vw);border-radius:4px;padding:7px;background:var(--cream);color:var(--ink);box-shadow:0 10px 30px rgba(10,30,26,.45);transition:.2s;z-index:2}#pop.show{opacity:1;visibility:visible;transform:translate(-50%,-50%)}#pop>div{border-radius:3px;padding:14px 16px 16px}#pop b{display:flex;align-items:center;gap:8px;font-size:16px}#pop b svg{width:26px;height:26px}#pop p{font:600 20px/1.5 Plex,sans-serif;margin-top:8px}#pop i{font:600 26px/1.2 Plex,sans-serif;display:block;margin-top:6px;direction:ltr;text-align:right}.danger{color:var(--red)}
 #toast{position:fixed;top:calc(var(--foe,70px) + 26px);left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:var(--green);color:var(--cream);padding:11px 18px;border-radius:3px;font-weight:600;max-width:88vw;width:max-content;z-index:3;transition:.25s;text-align:center}
@@ -121,8 +125,7 @@ h1{font:600 42px/1.25 Plex,sans-serif;color:var(--green)}h2{font:600 24px/1.4 Pl
   #foe{padding:16px 14px}#who{grid-template-columns:1fr;gap:8px}.pl{min-height:52px}
   #dock{padding:18px 18px calc(env(safe-area-inset-bottom) + 22px)}
   #status{white-space:normal;font-size:24px}
-  .ctl{flex-wrap:wrap;margin-top:12px}.ctl .sp{display:none}#mic{width:100%}#menu,#flip{flex:1}
-  #reset{left:calc((100vw - clamp(290px,25vw,350px))/2);bottom:26px}
+  .ctl{flex-wrap:wrap;margin-top:12px}.ctl .sp{display:none}#mic{width:100%}#menu,#flip{flex:1}.ctl:has(#reset.show) #mic{width:auto;flex:1}
   .ln{flex-wrap:wrap}#acts button{flex-basis:44%}#pop{left:calc((100vw - clamp(290px,25vw,350px))/2);top:50%}
   .note{flex-wrap:wrap}.note span{width:100%}
   #sheet{inset-block:0;left:auto;right:0;width:clamp(300px,36vw,460px);max-height:none;transform:translateX(calc(100% + 20px))}
@@ -131,7 +134,7 @@ h1{font:600 42px/1.25 Plex,sans-serif;color:var(--green)}h2{font:600 24px/1.4 Pl
 @media (orientation:landscape) and (max-height:480px){
   #hud{width:clamp(300px,40vw,360px)}#foe{padding:6px 8px 4px}#who{grid-template-columns:1fr 1fr;gap:4px}.pl{min-height:44px;grid-template-columns:26px minmax(0,1fr) auto;gap:0 6px;padding:2px 6px}.pl .tk{width:26px;height:26px}.pl .tk svg{width:17px;height:17px}.pl b{font-size:13px}.pl small{display:none}.pl .ca{font-size:15px}
   #dock{padding:2px 8px 8px}#status{font-size:17px}#hint{font-size:13px;min-height:0}#acts{gap:6px;margin-top:5px}#acts button{min-height:44px;font-size:14.5px;padding:5px 8px;flex-basis:auto}.ctl{margin-top:5px;gap:6px;flex-wrap:nowrap}#mic{width:auto;min-height:44px;font-size:13px;gap:6px;flex:1}#mic .orb{width:44px;height:44px}#menu,#flip,#crowd{padding:5px 8px;min-height:44px;font-size:13.5px;flex:none}h1{font-size:30px}#sheetIn{padding:14px 20px}
-  #reset{left:calc((100vw - clamp(300px,40vw,360px))/2);bottom:12px}#toast,#pop{left:calc((100vw - clamp(300px,40vw,360px))/2)}#sheet{width:clamp(320px,52vw,460px)}
+  #reset{width:44px;min-height:44px}#toast,#pop{left:calc((100vw - clamp(300px,40vw,360px))/2)}#sheet{width:clamp(320px,52vw,460px)}
 }
 @media (max-width:380px) and (orientation:portrait){h1{font-size:36px}#micLabel{font-size:14px;max-width:58px}#mic{gap:7px}#menu,#flip,#crowd{padding:9px 9px;font-size:14px}#acts button{font-size:15px;padding:8px 9px}.pl{gap:0 6px;padding:3px 6px}.pl .ca{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
@@ -149,15 +152,14 @@ h1{font:600 42px/1.25 Plex,sans-serif;color:var(--green)}h2{font:600 24px/1.4 Pl
     <div id="voice"></div>
     <div class="ctl">
       <button id="mic" aria-pressed="false"><span class="orb"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></span><span id="micLabel">شغّل المايك</span></button>
-      <span class="sp"></span><button id="crowd" hidden></button><button id="flip">من فوق</button><button id="menu">خيارات</button>
+      <span class="sp"></span><button id="crowd" hidden></button><button id="reset" aria-label="رجّع الطاولة" title="رجّع الطاولة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg></button><button id="flip">من فوق</button><button id="menu">خيارات</button>
     </div>
   </section>
 </main>
-<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg>رجّع الطاولة</button>
 <div id="pop" role="status"></div>
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض اللوحة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=ed9850f7"></script>
+<script src="app.js?v=46e2e9a4"></script>
 </body>
 </html>
